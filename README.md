@@ -1,6 +1,6 @@
 # SS16-TTL-CPU
 
-An attempt at building a RISC inspired 16 bit superscalar TTL CPU using 74 series TTL Logic.
+An attempt at designing and building a RISC inspired 16 bit superscalar TTL CPU using 74 series TTL Logic.
 
 **Note:** This project is still in draft stage, minimal working hardware and minimal circuit diagrams have been produced yet!
 
@@ -40,8 +40,8 @@ In basic point form, the issues that are common to most TTL CPU designs are:
 
 - EPROMs have delay times of upwards of 100-150ns or worse thus limiting clock timing.
 - Single Bus designs cause a bottleneck, particularly with ALU operations.
-- ALU operations often rely on [74181](https://www.righto.com/2017/03/inside-vintage-74181-alu-chip-how-it.html) which is very much a legacy chip.
-- Most have a single Instruction fetch/decode and execute phase with no overlap.
+- ALU operations utilizing the obsolete [74181](https://www.ti.com/lit/ds/symlink/sn54ls181.pdf) - PDF.
+- Most have a single sequential Instruction Fetch -> Decode -> Execute phase with no overlap.
 - Single control unit with complex control line distribution. In most cases the need for more control signals means adding more EPROMS to breakout the individual signals.
 - Registers as basic latches without any additional logic capability.
 - RAM, Code and Stack in one address space.
@@ -74,7 +74,7 @@ Most designs have similar goals to this so it fits within the Home Brew TTL Comp
 
 # Block Diagram (Still in design stage)
 
-![SS16-TTL-CPU](Block-Diagram-2025-10-14.png?raw=true)
+![SS16-TTL-CPU](/media/Block-Diagram-2025-10-14.png?raw=true)
 
 # CPU Features
 
@@ -179,7 +179,7 @@ See: [Instruction set Architecture](/ISA/README.MD)
 
 See below for a description of the key points:
 
-![SS16-TTL-CPU](2026-10-20-ISA-144645.png?raw=true)
+![SS16-TTL-CPU](/media/2026-10-20-ISA-144645.png?raw=true)
 
 
 Previous Version of the ISA is located here, https://github.com/z900collector/CPU32-Assembler/blob/main/isa.md this will be updated to point into the SS-16 project.
@@ -248,5 +248,5 @@ sid DOT young AT gmail DOT com
 
 Use SS-16 at the start of the Subject line (put them in square brackets) as I get a lot of emails every day and I can filter these with priority.
 
-*Updated 2026-10-02*
+*Updated 2026-12-01*
 
