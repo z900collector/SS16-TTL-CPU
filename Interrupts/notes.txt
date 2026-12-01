@@ -1,0 +1,57 @@
+To handle multiple prioritised interrupts and a Non-Maskable Interrupt (NMI) using purely hardwired logic, you need an elegant hardware solution that handles priority before it reaches the Control Unit.
+By offloading the sorting to a dedicated chip, your central control logic only has to deal with two states: a standard Interrupt Sequence or an NMI Sequence.
+1. The Core Components Required (TTL Choices)
+Priority Encoder (74LS148): This is the magic chip for multiple interrupt lines. It accepts 8 active-low inputs and encodes the highest-priority active input into a 3-bit binary number.
+Dual D Flip-Flops (74LS74): Used to latch and synchronise the incoming edge-sensitive NMI signal and level-sensitive IRQ signals.
+3-State Buffers (74LS244): Used to drive the chosen interrupt vector address onto the data bus when the Control Unit tells it to.
+2. Architecture of the Prioritised Logic Circuit
+[ IRQ0 (Low Pri) ] ---> |             |
+[ IRQ1           ] ---> |   74LS148   | ---> [ 3-bit Vector ] ---> [ 74LS244 Buffer ] ===> DATA BUS
+[ ...            ] ---> |   Priority  |
+[ IRQ7 (High Pri)] ---> |   Encoder   | ---> [ GS Output (IRQ Pending) ]
+                                                       |
+                                                       v
+                                               [ Interrupt Latch ] ---> To Control Unit (IRQ Pin)
+
+[ NMI Input ] --------> [ Edge Latch ] ------------------------------> To Control Unit (NMI Pin)
+Handling the Priority (The 74LS148)
+Connect your hardware devices to the inputs of a 74LS148. Input 0 is the lowest priority; Input 7 is the highest.
+The "GS" (Group Signal) Output: This pin goes low whenever any valid interrupt input is active. This serves as your master IRQ_PENDING signal.
+The Address Outputs (A0-A2): These outputs provide a binary representation of the highest-priority active input. For example, if both input 2 and input 5 are active simultaneously, the chip outputs 5 (101 in binary).
+Generating the Jump Vector Address
+You need a specific memory address for each interrupt service routine (ISR). Let's assume you reserve memory block 0xF0 to 0xF7 for your 8 vectors:
+Connect bits 7, 6, 5, and 4 of a 74LS244 buffer to VCC (Logic High, 1111).
+Connect bit 3 to GND (Logic Low, 0).
+Connect bits 2, 1, and 0 to the inverted outputs of the 74LS148 priority encoder.
+When the control unit enables this buffer (Vector_OE), it jams 11110xxx (where xxx is the active device number) straight onto the data bus.
+3. Integrating the Non-Maskable Interrupt (NMI)
+An NMI is fundamentally different from a standard IRQ. It cannot be disabled by software, and it must react to an edge (e.g., a button press or power failure) rather than a continuous logic level.
+The Edge Latch: Pass the NMI signal into the Clock pin of a 74LS74 flip-flop with its D input tied high. When a rising edge hits, the flip-flop latches a 1.
+Bypassing the Mask: Route this output directly to the control unit's dedicated NMI_PENDING logic line, completely bypassing the software Interrupt Enable (IE) flag.
+Dedicated Vector: The NMI must point to its own distinct vector address (e.g., 0xFF). You will need a completely separate 74LS244 buffer that is hardwired to 11111111 and enabled only during an NMI sequence.
+4. Hardwired Control Unit Logic Changes
+Because you are using hardwired logic (likely involving a step counter like a 74LS161 or 74LS138 decoder combined with a logic gate array), you need to inject your interrupt sequence right at the boundary of instruction cycles.
+Step Counter Override
+Normally, at the end of an instruction, your logic sends a pulse to the CLR (Clear) pin of your step counter to force it back to step T0 (Fetch). You must modify this path with combinational logic.
+Instead of clearing the counter, if an interrupt is pending, you will route the step counter to an alternative "Interrupt State" sequence.
+                                      +---+
+NMI_PENDING ------------------------->|   |
+
+                                      | OR| ---> Trigger Interrupt Sequence
+(IRQ_PENDING AND Interrupt_Enable) -->|   |
+                                      +---+
+The Hardwired State Machine Steps
+Since you don't have microcode ROMs, you must dedicate a small handful of logic gates to generate specific control lines during the Interrupt Sequence steps (let's call them INT_T1, INT_T2, etc.):
+Case A: Standard IRQ Sequence (Triggered if IRQ_PENDING is True and IE is True)
+INT_T1: Assert PC_Out and Stack_Write. (Pushes the current program counter onto your stack).
+INT_T2: Assert IRQ_Vector_OE (enables the 74LS244 connected to the priority encoder) and PC_In. (The PC now holds 0xF0 + device number).
+INT_T3: Assert Clear_IE_Flag (to prevent nested interrupts) and clear the step counter back to T0. Your CPU now seamlessly begins fetching from the new ISR address.
+Case B: NMI Sequence (Triggered if NMI_PENDING is True, overrides IRQ completely)
+INT_T1: Assert PC_Out and Stack_Write.
+INT_T2: Assert NMI_Vector_OE (enables the 74LS244 hardwired to 0xFF) and PC_In.
+INT_T3: Assert Clear_NMI_Latch (resets the 74LS74 edge detector) and clear the step counter back to T0.
+5. Returning from the Interrupt (RETI)
+Your hardwired instruction decoder needs to recognize a new opcode for RETI. When this opcode is decoded, it activates a simple sequence:
+Pop the top of the stack back into the PC (Stack_Read, PC_In).
+Set the Interrupt_Enable flip-flop back to high (Set_IE).
+Clear the step counter back to T0.

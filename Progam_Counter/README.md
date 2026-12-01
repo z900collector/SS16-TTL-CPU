@@ -15,4 +15,4 @@ The program counter (PC) is 16 bits wide and designed around 74F161 counter chip
 
 <TODO> - More to come.
 
-*Updated 2026-11-05 *
+**Updated 2026-11-05**
