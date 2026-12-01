@@ -65,7 +65,7 @@ There are some slightly more advanced designs, that have one or more of these fe
 - Aim for a clean and elegant circuit design where possible.
 - As RISC like as possible.
 - Clean/Uniform instruction set design.
-- Modular approach rather than central control.
+- Modular approach rather than central control - "Functional Units"
 - Modified Harvard Architecture - separate code, Stack and User RAM.
 - Well defined register usage similar to RISC-V and MIPs but not a direct implementation of them.
 - Implement Interrupts.
@@ -99,7 +99,7 @@ Rather than a single bus for register access, I am aiming to provide two data bu
 For arithmetic ALU operations like ADD, SUB, DIV and MUL, I can dedicate a register as the ALU results register (at this stage it's R0) and use the DBUS and RBUS as inputs to the Arithmetic ALU like other designs.
 
 Current (draft) design as of September 2025. I still need to drop this onto a bread board and complete the register control logic.
-![SS16-TTL-CPU](REG-Signals-2025-09-09.jpg?raw=true)
+![SS16-TTL-CPU](/media/REG-Signals-2025-09-09.jpg?raw=true)
 
 ## Advanced Registers
 
@@ -109,7 +109,7 @@ The first four Registers (R0-R3) will also include an Increment/Decrement capabi
 
 The remaining four (4) registers will not have the ALU functionalit built in but will have the ability to fetch and hold the SP and PC values via a single instruction (LDSP and LDPC).
 
-### Possible Issues ###
+### Possible Issues 
 
 There maybe timing issues to still debug but once I build the register modules, the design is 95% complete and is ready to prototype.
 
@@ -124,7 +124,7 @@ Registers R0-R3 will include the ability to perform the following instructions t
 
 The flags from these operations would be pushed to a global flags register which is where the Instruction Registers would look if needed. Flags are latched at the ID stage.
 
-### Secondary Register Latch ##
+### Secondary Register Latch 
 
 The first four registers have a secondary register latch ("B" Latch) to enable the basic ALU operations to be performed locally, the 2nd latch is loaded by an XFER instruction (XFER Rs, Rd) This would be different to a "LD" instruction which moves data into the "A" Latch of a Register.
 
@@ -132,7 +132,7 @@ The XFER would load from the "A" of Rs into the "B" of Rd at the same time. This
 
 The XFER instruction, combined with the "B" Latch is designed to speed up bitwise operations significantly as they can be done while the D-Bus is freed up to get the next instruction from Code RAM.
 
-## Separate Stack RAM ##
+## Separate Stack RAM
 
 Why does stack RAM need to be part of main memory?
 
@@ -142,7 +142,7 @@ If you split the stack RAM into a separate exclusive address space and have the 
 
 You can also execute stack operations independant of User RAM access as the stack uses the R-Bus while RAM is access using the D-Bus.
 
-### Theory ###
+### Theory
 
 On reset (or via the RSP Instruction) the stack is initialized to 0xFFFF using pull up resistors on the "D" inputs to the counters, the MR and /LOAD signals then set that address, the output of the counter chips drive the address bus for the SRAM. Only a CALL or RETurn requires the SRAM to present data back to the Main Data Bus. The PUSH and POP instructions would be "register" operations using the R-Bus.
 
@@ -171,7 +171,7 @@ To implement code in SRAM, the boot process would need to backfill the SRAM on r
 Implemented on reset, using a special sequencer to perform SP->RD->WR->INC_SP-> repeat sequence, then when complete, switch the buffers for the EPROM to open collector and the SRAM's take effect.
 
 
-# ISA #
+# ISA
 
 The Instruction Set Architecture (ISA) is evolving every few weeks with each revision aligning the Control Logic Decoding to the layout of the ISA. Below is the new location of the ISA documentation including a spreadsheet.
 
