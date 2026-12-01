@@ -74,7 +74,7 @@ Most designs have similar goals to this so it fits within the Home Brew TTL Comp
 
 # Block Diagram (Still in design stage)
 
-![SS16-TTL-CPU](/media/Block-Diagram-2025-10-14.png?raw=true)
+![SS16-TTL-CPU](/media/Block-Diagram-2026-12-02.png?raw=true)
 
 # CPU Features
 
