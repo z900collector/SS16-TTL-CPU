@@ -162,12 +162,67 @@ The format of the instruction is:
 LDSP <Rd>
 STSP <Rs>
 
-ST
-XFER
-MOV
-TRAN
+### ST
 
-LD
+The ST instruction is used to store the contents of a Register into User RAM.
+
+The instruction has two arguments, Rs and the address of the memory in user RAM.
+
+The format of the instruction is:
+
+*ST Rs,<imm>*
+
+
+### XFER <Rs>,<Rd>
+
+The XFER instruction is used to transfer (copy) a value from the "A" Latch of a Source Register (Rs) into the "B" Latch of a Destination Register (Rd). This instuction is only applicable where the Destination Register (Rd) is R0 to R3.
+
+This is typically done prior to a register based ALU operation.
+
+The instruction has two arguments, Rs and Rd.
+
+The format of the instruction is:
+
+*XFER Rs,Rd*
+
+
+### MR
+
+The MR instruction is used to read program memory into a Destination Register (Rd).
+
+The instruction has two arguments, the PC location to read from and the Destination Register.
+
+The format of the instruction is:
+
+*MR <imm>,Rd*
+
+No Flags are affected by this instruction.
+
+
+### TRAN <Rs>
+
+The TRAN instruction is used to transfer (copy) a value from the "A" Latch of a Register (Rs) into the "B" Latch of ithe same Register (Rd). This instuction is only applicable where the Register is R0 to R3.
+
+This is typically done prior to a register based ALU operation.
+
+The instruction has one argument, Rs.
+
+The format of the instruction is:
+
+*TRAN Rs*
+
+No Flags are affected by this instruction.
+
+
+### LD
+
+The LD instruction is used to load a register from user RAM. Its opposite is the ST instruction to store the contents of a register into user RAM
+
+*LD <imm>, <Rd>*
+
+No Flags are affected by this instruction.
+
+
 LDM
 LDI
 LDFL
@@ -219,6 +274,8 @@ LDPC
 ## Jumps and Branching 
 
 Jump operation involve a 16 bit value while branches occur within 8 bit forward or back.
+
+No Flags are altered these instructions.
 
 ### JZ
 

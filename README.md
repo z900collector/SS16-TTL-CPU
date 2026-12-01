@@ -72,7 +72,22 @@ There are some slightly more advanced designs, that have one or more of these fe
 
 Most designs have similar goals to this so it fits within the Home Brew TTL Computer design ideals.
 
-# Block Diagram (Still in design stage)
+# Block Diagram 
+
+Note: Still in design stage!
+
+## Key Points
+
+- Design is based on the idea the the Data bus is for fetching and pushing instructions into the instruction pipelines as fast as possible.
+- Grouping Instructions allows simpler decoding and a priority stall/busy design can force lower pipelines to wait so that "Hazards" do not occur.
+- Overlap of instruction decoding can occur.
+- Implement "Functional Units" as such the:
+  - Program Code and Program Counter
+  - SP
+  - ALU's
+  - Instruction pipeline
+  - User RAM
+- Functional Unit can complete execution and return control to IR fetch before completing.
 
 ![SS16-TTL-CPU](/media/Block-Diagram-2026-12-01.png?raw=true)
 
@@ -82,7 +97,7 @@ In order to make the CPU faster, the design will need to implement a degree of p
 
 To avoid the path of CISC designs (think instruction bloat), the CPU needs to implement as many features of a RISC platform. To help achieve this, I have a fixed format Instruction Set Architecture (ISA) with 8 bits for instructions and 8 bits shared between Register based instructions, I/O instructions and special purpose instructions. See [SS-16 ISA](/ISA).
 
-To perform data writes simultaneously to code fetches, the CPU needs to implement a modified [Harvard Architecture](https://en.wikipedia.org/wiki/Harvard_architecture) design with a separate code and RAM space. Moving code to Register can be achieved using the MR instruction where as LD and ST instructions Load and Store to RAM
+To perform data writes simultaneously to code fetches, the CPU needs to implement a modified [Harvard Architecture](https://en.wikipedia.org/wiki/Harvard_architecture) design with a separate code and RAM space. Moving data from Code Memory to a Register can be achieved using the [MR](/ISA/isa.md#MR) instruction where as [LD](/ISA/isa.md#LD) and [ST](/ISA./isa.md#ST) instructions Load and Store to RAM
 
 For something different, the Stack space will also have it's own RAM space separate to code and User space.
 
