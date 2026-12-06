@@ -107,26 +107,28 @@ The following topics are where performance can be improved allowing multiple tas
 
 Fast 8-bit Static Ram is available with typical access times of 10ns. For example the MCM6926A from NXP (Motorola), offers 128K x 8 organization with access times of 8, 10, 12, or 15 ns.
 
-## RBUS
-Rather than a single bus for register access, I am aiming to provide two data buses, the conventional Data Bus (referenced as DBUS in the design) and a separate register bus called "RBUS" for register-to-register moves. This also includes moving data to and from the Stack Pointer Register and Program Counter Register.
+## Data Busses
 
+Rather than a single data bus, this design uses two data buses, the conventional Data Bus (referenced as [DBUS](/Registers/DBUS.md) in the design) and a separate register bus called [RBUS](/Registers/RBUS.md) for register-to-register, register-to-RAM, PUSH & POP operations and so forth.
 
-For arithmetic ALU operations like ADD, SUB, DIV and MUL, I can dedicate a register as the ALU results register (at this stage it's R0) and use the DBUS and RBUS as inputs to the Arithmetic ALU like other designs.
+This also includes moving data to and from the Stack Pointer Register and Program Counter Register.
+
+For the primary arithmetic ALU operations like ADD, SUB, DIV and MUL, the DBUS and RBUS serve as inputs to the Arithmetic ALU like other designs with the ALU results register being R7. Other designs are focused on a separate "Accumulator". 
 
 Current (draft) design as of September 2025. I still need to drop this onto a bread board and complete the register control logic.
 ![SS16-TTL-CPU](/media/REG-Signals-2025-09-09.jpg?raw=true)
 
 ## Advanced Registers
 
-Influenced by the MIPS CPU again, my initial design has registers R0 to R7. Having eight (8) registers means having 3 bits for a source and 3 bits for a destination register format. Rather than have the Main Controller/Sequencer (MCS) control the registers, the MCS would signal the registers of an operation via a Register Control Bus and the Register Controller/Sequencer (RCS) does the task. This allows the Instruction fetch cycle to re-occur directly after the RCS takes over (it would do it's task(s) during the fetch, decode cycle), then be ready at the Execute cycle for the next register operation if there was one directly after the current one. 
+Influenced by the MIPS CPU again, my initial design has registers R0 to R7. Having eight (8) registers means having 3 bits for a source and 3 bits for a destination register format. 
 
 The first four Registers (R0-R3) will also include an Increment/Decrement capability to increase the speed of loop counting and Rotate/Shift Operations. Since logic gates are relatively cheap, adding bitwise logical operations such as AND, OR, XOR etc will also enhance each register.
 
 The remaining four (4) registers will not have the ALU functionalit built in but will have the ability to fetch and hold the SP and PC values via a single instruction (LDSP and LDPC).
 
-### Possible Issues 
+### Register Control
 
-There maybe timing issues to still debug but once I build the register modules, the design is 95% complete and is ready to prototype.
+Rather than have the Main Controller/Sequencer (MCS) control the registers, the MCS would signal the registers of an operation via a Register Control Bus and the Register Controller/Sequencer (RCS) does the task. This allows the Instruction fetch cycle to re-occur directly after the RCS takes over (it would do it's task(s) during the fetch, decode cycle), then be ready at the Execute cycle for the next register operation if there was one directly after the current one. 
 
 ### Localised ALU functions
 
@@ -139,13 +141,17 @@ Registers R0-R3 will include the ability to perform the following instructions t
 
 The flags from these operations would be pushed to a global flags register which is where the Instruction Registers would look if needed. Flags are latched at the ID stage.
 
+The idea behind this is purely to speed up the operations by not having to access the main busses.
+
 ### Secondary Register Latch 
 
-The first four registers have a secondary register latch ("B" Latch) to enable the basic ALU operations to be performed locally, the 2nd latch is loaded by an XFER instruction (XFER Rs, Rd) This would be different to a "LD" instruction which moves data into the "A" Latch of a Register.
+The first four registers have a secondary register latch ("B" Latch) to enable the basic ALU operations to be performed locally, the 2nd latch is loaded by an [XFER](/ISA/isa.md#XFER) instruction (XFER Rs, Rd) This would be different to a [LD](/ISA/isa.md#LD) instruction which moves data into the "A" Latch of a Register.
 
 The XFER would load from the "A" of Rs into the "B" of Rd at the same time. This would then be followed by the ALU operation. Results get written to an internal latch and then back into the "A" latch.
 
-The XFER instruction, combined with the "B" Latch is designed to speed up bitwise operations significantly as they can be done while the D-Bus is freed up to get the next instruction from Code RAM.
+The XFER instruction, combined with the "B" Latch is designed to speed up bitwise operations significantly as they can be done while the DBUS is freed up to get the next instruction from Code RAM.
+
+Also see the [TRAN](/ISA/isa.md#TRAN) instruction.
 
 ## Separate Stack RAM
 
@@ -157,17 +163,26 @@ If you split the stack RAM into a separate exclusive address space and have the 
 
 You can also execute stack operations independant of User RAM access as the stack uses the R-Bus while RAM is access using the D-Bus.
 
-### Theory
+What you might loose is index style functions to move data intot he stack space but if PUSH/POP instructions execute fast enough then indexing is not required.
 
-On reset (or via the RSP Instruction) the stack is initialized to 0xFFFF using pull up resistors on the "D" inputs to the counters, the MR and /LOAD signals then set that address, the output of the counter chips drive the address bus for the SRAM. Only a CALL or RETurn requires the SRAM to present data back to the Main Data Bus. The PUSH and POP instructions would be "register" operations using the R-Bus.
+### Stack Pointer - Theory
 
-The SP would be a separate "functional Unit" and can incorporate the control logic needed to manage moving data around.
+On reset (or via the RSP Instruction) the stack is initialized to 0xFFFF, theorically you don't need to know where it resets to if it is isegregated from normal RAM.
+From then on PUSH and POP operations simply present data to the SP module from Registers, it takes care of the details. 
+
+A CALL instruction requires the current PC+1 to be pushed and a RETurn instructions requires the SP Module to present data back to PC for reloading. This has impacts on the current instruction processing so more though on CALL/RET logic might be needed to avoid out of order execution.
+
+The SP can be considered a separate "functional Unit" and can incorporate the control logic needed to manage moving data around allowing its internal operations to run in parallel with other processing.
 
 The design of the SP is 80% there, I need to commit my sketches to KiCad and do some block diagrams. I have also started breadboarding the SP Module.
+
+See: [Stack_Pointer](/Stack_Pointer)
 
 ## Advanced ALU
 
 With a number of functions integrated into the registers, the ALU can focus on Addition/Subtraction/Division and Multiplication. The details of this are still in sketch stage but there are several ways to implement this using TTL logic only. 
+
+See: [ALU](/ALU)
 
 ## Program Counter
 
@@ -175,6 +190,8 @@ The inital design is for a 16-bit PC giving 64K Code memory and 64K Data memory.
 Where designs have used the ALU to implement ADD/SUB operations for the program counter, that functionality would be built into the PC module. The PC Module is basically dedicated to Instruction fetching. 
 
 I am still working on the best way of moving data between code space and data space, for the time being the LD and MV instructions can do this as the PC and MAR are separate. I could use a move coplex instruction to move blocks of data for things like tables and strings/character data that might be needed in a program.
+
+See: [Progam Counter](/Program_Counter)
 
 ## Implement Microcode in SRAM - (Wish List Item)
 
@@ -220,6 +237,7 @@ So far the Identified Groups are:
 * ALU Operations
 * Call, Jump operations.
 
+See: [ISA](/ISA)
 
 # Software 
 
@@ -228,11 +246,26 @@ Having written 8080/8085/z80 and 68020 assembler code back in the late 70's and 
 
 You can find the "Soon to be Completed" Assembler here: https://github.com/z900collector/CPU32-Assembler
 
-# Schematics 
+# Schematics, Diagrams and Simulations
 
 I am still drawing up the schematics as I build modules. As I've taken a module approach to buidling things, I have tried to implement the circuits as KiCAD Heirarchial Sheets and I will release these in KiCad and PDF formats soon.
 
-So far I have the PC and SP drawn up and am working on the registers and User RAM. Everything else is sketches on paper (lots!).
+The majority of the design is block diagrams done in Visio and circuit simulations created in Logisim Evolution (LE) which I can highly recommend.
+
+Most of the design has been built in LE to test logic and ideas, the IR pipelines are proving interesting to design.
+
+As of December 2026 I have:
+
+- Most of the ALU design done in LE and from this I can break it appart for Register ALU operation and Primary ALU operation.
+- SP module designed, mostly simulated in draft stage ready for final design and then commit to a final circuit
+- PC module designed, iinital simulations with adder for branching added. First KiCad draft was done but I overly complicated it. Final circuit to be started in January.
+- Registers design (excluding the integration of the ALU's), register harnes simulation to show moving data between busses and dual latch design for ALU implementation.
+
+Todo:
+- User and code RAM.
+
+
+Everything else is sketches on paper (lots!).
 
 # Updates 
 
@@ -255,6 +288,10 @@ More to come!
 
 * KiCAD sheet design restarted, new layout style being implemented.
 * Logisim design - Worked on interrupt logic and possible implementation.
+
+## Update - 2026-12-07
+
+* Updating content in GITHUB and building lots of simulations to test ideas.
 
 ## Contacting Me
 
