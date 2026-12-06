@@ -32,9 +32,9 @@ Propagation Delay (74F series): ~4–5 ns (gate) + ~7–9 ns (MUX) = ~11–14 ns
 
 ### Approach 2 - Using Muliplexors
 
-The idea of using 74F153 Multiplexors results in 8 IC's + some controlling logic (74F04 Hex Inverter and a single AND gate 74F08 has 4 of them).
+The idea of using 74F153 Multiplexors results in 16 IC's + some controlling logic (74F04 Hex Inverter and a single AND gate from a 74F08 (It has 4 of them.
 
-This drops the count down significantly.
+This drops the count down and if the 74xx153 had two sets of A/B select lines it would be significant.
 
 #### Circuit Simulations
 
