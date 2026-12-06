@@ -44,11 +44,11 @@ First a bitwise AND, A and B are fed into the select lines for each bit and the 
 
 When Bit 7 is set to 1 on both A & B, the Y(7) output will be 1 because the AND has set C3 on all mux's to 1. 
 
-![S16-TTL-CPU](Multiplexor-8-AND.png?raw=true)
+![S16-TTL-CPU](media/Multiplexor-8-AND.png?raw=true)
 
 For the OR operation, the operation logic has set C1,2 &3 to 1 but C0 is 0, so any A or B line set to 1 will output C1-3, so a 1 appears on the corresponding Y output. when both the A & B bit is 0, C0 is chosen and its set to 0 so a 0 is output on Y for that bit.
 
-![S16-TTL-CPU](Multiplexor-8-OR.png?raw=true)
+![S16-TTL-CPU](media/Multiplexor-8-OR.png?raw=true)
 
 ## Other functions
 
