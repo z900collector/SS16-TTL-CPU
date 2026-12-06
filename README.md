@@ -199,18 +199,19 @@ See below for a description of the key points:
 
 Previous Version of the ISA is located here, https://github.com/z900collector/CPU32-Assembler/blob/main/isa.md this will be updated to point into the SS-16 project.
 
+# Instructions
+
+All instructions are 8 bits in length and occupy the top 8 bits of an instruction word. The lower 8 bits change depending on the instruction.
+
 ## Instruction Groups
 
-Using an idea from the MIPS CPU, I have aimed for a fixed size instruction set that uses 2 bits as a "I-Type" field and have four separate Instruction registers (from a hardware perspective, think [74HC139](https://www.ti.com/lit/gpn/SN74HCT139) and 74HC574 Latches). This gives each of the four groups of instructions 6 bits or 64 different instructions per group.
+Using an idea from the MIPS CPU, I have aimed for a fixed size instruction set. To aid both decoding and execution, the top 2 bits of all instructionas are designated as a "Type" field.
 
-By grouping related Instructions together, the control logic can then be implemented in logic gates for many instructions without needing EPROM style decoding. The decoding can also be passed onto the functional unit that the instructions apply to (where possible).
-This allows both a parallel pipeline design where instruction fetching continues on each 2nd cycle (unless paused) and segregates the control logic needed to handle just the signals for the instructions to be handled by that pipeline.
+The idea behind this is to group instructions and have four separate Instruction registers. From a hardware perspective, think [74HC139](https://www.ti.com/lit/gpn/SN74HCT139) and 74HC574 Latches). This gives each of the four groups of instructions 6 bits or 64 different instructions per group.
 
-The ISA details are still in draft stage, once the Assembler project is completed. But basically 2 bits for the I-Type and the remaining 6 bits for the range of instructions in each group gives 8 bits for Instructions and add in 6 bits for the register selection leaves 2 bits in the first 16-bit word. Immediate values could be an additional fetch if the instruction requires an immediate value.
+By grouping related Instructions together, the control logic can then be implemented in logic gates for many instructions without needing EPROM style decoding. The decoding can also be passed onto the functional unit that the instructions apply too (where possible).
 
-When the design is expanded to 32 bits, the Immediate value can be the lower 16 bits.
-
-The ISA documentation is [here](/ISA/README.MD)
+This allows both a parallel pipeline design where instruction fetching continues on each 2nd cycle (unless paused) and segregates the control logic needed to handle just the signals for the instructions to be handled by that pipeline. In addition, if a high group needs the busses or it's execution is likely to impact a lower group, then it can generate a STALL signal to pause execution in other pipelines. This will require a bit of experimentation to be 100% successful but that is the design goal at this stage.
 
 So far the Identified Groups are:
 
@@ -223,7 +224,7 @@ So far the Identified Groups are:
 # Software 
 
 As I narrowed down on the width of the CPU, I decided an assembler project would highlight any issues as well as clarify the hardware needed to support the ISA. So I developed an Assembler. 
-Having written 8080/8085/z80 and 68020 assembler code back in the 70's and 80's as an Embedded Systems Engineer in my younger days, I decided I would borrow ideas from these CPU's as well as the MIPS and RISC-V designs.
+Having written 8080/8085/z80 and 68020 assembler code back in the late 70's and through the 80's as an Embedded Systems Engineer in my younger days, I decided I would borrow ideas from these CPU's as well as the MIPS and RISC-V designs.
 
 You can find the "Soon to be Completed" Assembler here: https://github.com/z900collector/CPU32-Assembler
 
