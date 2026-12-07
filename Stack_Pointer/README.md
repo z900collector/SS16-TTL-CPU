@@ -1,4 +1,4 @@
-# Stack Pointer Overview #
+# Stack Pointer Overview
 
 **DRAFT** - 2026-10-28
 
@@ -8,13 +8,13 @@ One of the advantages of this is a register value can be PUSHed or POPed to/from
 
 The transfer of register contents to and from the SP takes place over the [RBUS](/Registers/RBUS.md). 
 
-## Theory of operation ##
+## Theory of operation
 
-### Reset ###
+### Reset
 
 When a RESET occurs, the SP initializes back to 0x0000. The [RSP](/ISA/isa.md#RSP) instruction can also be used to reset the SP back to 0x0000.
 
-### PUSH ###
+### PUSH
 
 When a [PUSH](/ISA/isa.md#PUSH) instruction is executed the basic process needed is:
 
@@ -29,7 +29,7 @@ When a [PUSH](/ISA/isa.md#PUSH) instruction is executed the basic process needed
   - De-asserts RAM_CS and RAM_WE (Writes the data on the railing edge).
 
 
-### POP ###
+### POP
 
 The [POP](/ISA/isa.md#POP) instruction will cause the current SP RAM data to be made available on the RBUS so it can be latched back into the required register (including the PC register).
 
@@ -40,7 +40,7 @@ The [POP](/ISA/isa.md#POP) instruction will cause the current SP RAM data to be 
 
 ## Internal Design ##
 
-![TTL CPU SP 2026-10-28](TTL-CPU-SP-2026-10-28.png)
+![TTL CPU SP 2026-10-28](media/TTL-CPU-SP-2026-10-28.png)
 
 ### Functional Blocks ###
 
