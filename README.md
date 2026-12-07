@@ -78,16 +78,11 @@ Note: Still in design stage!
 
 ## Key Points
 
-- Design is based on the idea the the Data bus is for fetching and pushing instructions into the instruction pipelines as fast as possible.
-- Grouping Instructions allows simpler decoding and a priority stall/busy design can force lower pipelines to wait so that "Hazards" do not occur.
+- Design is based on the idea that the Data bus a.k.a [DBUS](/Registers/DBUS.md) is for fetching and pushing instructions into the instruction pipelines as fast as possible.
+- User RAM access is via the [RBUS](/Registers/RBUS.md) not the [DBUS](/Registers/DBUS.md) so instruction fetch can occur as data is writen to user RAM.
+- Grouping Instructions allows pipeline based decoding and a priority STALL/BUSY design can force lower pipelines to wait so that "Hazards" do not occur.
 - Overlap of instruction decoding can occur.
-- Implement "Functional Units" as such the:
-  - Program Code and Program Counter
-  - SP
-  - ALU's
-  - Instruction pipeline
-  - User RAM
-- Functional Unit can complete execution and return control to IR fetch before completing.
+- Implement [Functional Units](Functional_Units.md). 
 
 ![SS16-TTL-CPU](/media/Block-Diagram-2026-12-01.png?raw=true)
 
