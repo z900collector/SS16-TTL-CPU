@@ -42,7 +42,7 @@ Note: You cannot read back the value of the "B" Latch.
 
 Partial Circuit Simulation of R0 register using Logisim (Additional components required still).
 
-![S16-TTL-CPU](Register_R0.png?raw=true)
+![S16-TTL-CPU](media/Register_R0.png?raw=true)
 
 ### Registers R4-R7
 
@@ -117,4 +117,4 @@ Still to do:
 
 The ISA documentation is here: [ISA](/ISA/README.MD)
 
-**Updated 2026-11-27**
+**Updated 2026-12-11**
