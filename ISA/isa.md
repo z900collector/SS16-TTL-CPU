@@ -72,7 +72,7 @@ The iregister is specified in the upper 8 bits of the instruction and the port i
 
 The IN instruction takes two arguments.
 
-*IN <Port>,<Rd>*
+*IN Port,Rd*
 
 ```
 FEDCBA9876543210
@@ -91,7 +91,7 @@ The OUT instruction takes two arguments.
 
 The format of the instruction is:
 
-*OUT <Rs>, <Port>*
+*OUT Rs, Port*
 
 ```
 FEDCBA9876543210
@@ -201,7 +201,7 @@ The instruction takes a 16 bit absolute memory address as an argument. This valu
 
 The format of the instruction is:
 
-*CALL <imm>*
+*CALL imm*
 
 *CALL (Rs)*
 
@@ -225,8 +225,8 @@ The format of the instruction is:
 
 *RETI*
 
-LDSP <Rd>
-STSP <Rs>
+LDSP Rd
+STSP Rs
 
 ### ST
 
@@ -236,10 +236,10 @@ The instruction has two arguments, Rs and the address of the memory in user RAM.
 
 The format of the instruction is:
 
-*ST Rs,<imm>*
+*ST Rs,imm*
 
 
-### XFER <Rs>,<Rd>
+### XFER Rs,Rd
 
 The XFER instruction is used to transfer (copy) a value from the "A" Latch of a Source Register (Rs) into the "B" Latch of a Destination Register (Rd). This instuction is only applicable where the Destination Register (Rd) is R0 to R3.
 
@@ -260,12 +260,12 @@ The instruction has two arguments, the PC location to read from and the Destinat
 
 The format of the instruction is:
 
-*MR <imm>,Rd*
+*MR imm,Rd*
 
 No Flags are affected by this instruction.
 
 
-### TRAN <Rs>
+### TRAN Rs
 
 The TRAN instruction is used to transfer (copy) a value from the "A" Latch of a Register (Rs) into the "B" Latch of ithe same Register (Rd). This instuction is only applicable where the Register is R0 to R3.
 
@@ -284,7 +284,7 @@ No Flags are affected by this instruction.
 
 The LD instruction is used to load a register from user RAM. Its opposite is the ST instruction to store the contents of a register into user RAM
 
-*LD <imm>, <Rd>*
+*LD imm, Rd*
 
 No Flags are affected by this instruction.
 
@@ -373,24 +373,24 @@ No Flags are altered these instructions.
 
 *JMP imm*
 
-### BRZ <disp>
+### BRZ disp
 
-*BRZ <disp>*
+*BRZ disp*
 
 ### BNZ
 
-*BNZ <disp>*
+*BNZ disp*
 
 
 ### BRC
 
-*BRC <disp>*
+*BRC disp*
 
 ### BNC
 
-*BNC <disp>*
+*BNC disp*
 
 ### BR
 
-*BR <disp>*
+*BR disp*
 
