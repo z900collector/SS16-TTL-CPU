@@ -14,6 +14,11 @@ The format of the instruction is:
 
 *NOP*
 
+```
+FEDCBA9876543210
+0000000000000000
+```
+
 ### INT
 
 The INT instruction is used to jump into the interupt table at location 0x0038 which is identical to the Z80 Mode 1 interrupt.
@@ -24,6 +29,10 @@ The INT instruction takes 1 argument (but it is ignored at this stage).
 
 *INT x*
 
+```
+FEDCBA9876543210
+0000000100000xxx
+```
 
 ### EI
 
@@ -35,6 +44,10 @@ The format of the instruction is:
 
 *EI*
 
+```
+FEDCBA9876543210
+0000001000000000
+```
 
 ### DI
 
@@ -46,6 +59,10 @@ The format of the instruction is:
 
 *DI*
 
+```
+FEDCBA9876543210
+0000001100000000
+```
 
 ### IN
 
@@ -57,6 +74,13 @@ The IN instruction takes two arguments.
 
 *IN <Port>,<Rd>*
 
+```
+FEDCBA9876543210
+00010dddPPPPPPPP
+
+P = Port
+d = Rd
+```
 
 ### OUT
 
@@ -69,29 +93,49 @@ The format of the instruction is:
 
 *OUT <Rs>, <Port>*
 
+```
+FEDCBA9876543210
+00011sssPPPPPPPP
+
+P = Port
+s = Rs
+```
+
 ## Stack Instructions
 
-### POPF
+### PUSH
 
-The POPF instruction is used to POP the value off the stack into the Flags Register. The data travels via the [RBUS](/Registers/RBUS.md)
+The PUSH instruction is used to save a value from the specified Register onto the top of the stack. The data travels via the [RBUS](/Registers/RBUS.md)
+
+The instruction takes a "source" register referred to as "Rs". "Rs" can be R0 to R7.
 
 The format of the instruction is:
 
-*POPF*
+*PUSH Rs*
 
-The instruction takes no arguments.
+```
+FEDCBA9876543210
+001000000sss0000
+
+s = Rs
+```
 
 ### POP
 
 The POP instruction is used to return the top value off the stack into the specified Register. The data travels via the [RBUS](/Registers/RBUS.md)
 
-The instruction takes a destination register referred to as "Rd"
+The instruction takes a destination register referred to as "Rd". "Rd" can be R0 to R7.
 
 The format of the instruction is:
 
 *POP Rd*
 
-"Rd" can be R0 to R7.
+```
+FEDCBA9876543210
+0010000100000ddd
+
+d = Rd
+```
 
 ### PUSHF
 
@@ -103,18 +147,35 @@ The format of the instruction is:
 
 *PUSHF*
 
+```
+FEDCBA9876543210
+001000100000oncz
 
-### PUSH
+o = Overflow Flag
+n = Negative FLag
+c = Carry Flag
+z = Zero Flag
+```
 
-The PUSH instruction is used to save a value from the specified Register onto the top of the stack. The data travels via the [RBUS](/Registers/RBUS.md)
+### POPF
 
-The instruction takes a "source" register referred to as "Rs"
+The POPF instruction is used to POP the value off the stack into the Flags Register. The data travels via the [RBUS](/Registers/RBUS.md)
 
 The format of the instruction is:
 
-*PUSH Rs*
+*POPF*
 
-"Rs" can be R0 to R7.
+```
+FEDCBA9876543210
+001000110000oncz
+
+o = Overflow Flag
+n = Negative FLag
+c = Carry Flag
+z = Zero Flag
+```
+
+The instruction takes no arguments.
 
 ### RSP
 
@@ -125,6 +186,11 @@ The instruction has no arguments.
 The format of the instruction is:
 
 *RSP*
+
+```
+FEDCBA9876543210
+0011001000000000
+```
 
 ### CALL
 

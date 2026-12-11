@@ -57,7 +57,14 @@ For the OR operation, the operation logic has set C1,2 &3 to 1 but C0 is 0, so a
 
 ## Extending the functionality
 
-The diagram below show an extended version of the mux design using a 74F151 in place of the 74F153. Additional llogic functions can be picked up and each mux chip is fully utilized but additional AND, OR and XOR gates are needed. At least 12 logic chips + 16 Mux chips and select logic comes to around 30 chips.
+The diagram below show an extended version of the mux design using a 74F151 in place of the 74F153. The extended design presents the following logic functions:
+- AND
+- OR
+- PASS A
+- XOR
+- NAND
+- NOR
+Each mux chip is fully utilized but additional AND, OR and XOR gates are needed. At least 12 logic chips + 16 Mux chips and select logic comes to around 30 chips.
 
 <todo - upload PNG image from LE>
 
