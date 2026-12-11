@@ -21,21 +21,21 @@ The first thing to do was work out how to latch the signals for the different ty
 
 This circuit captures the NMI and generates a latched signal. The RETI instruction can be used to reset the latch, this avoids retriggers.
 
-![NMI latch in Logisim](nmi-latching.png)
+![NMI latch in Logisim](media/nmi-latching.png)
 
 
 ## Using a TTL 74LS74 Chip
 
 As I've done before, I decided to see if I could implement it in TTL, this circuit under went a few design changes as the signal to some of the pins showed errors in the circuit that did not appear using the basic "D" Flip-Flops.
 
-![TTL Version of NMI latch](NMI_TTL_Experiment.png)
+![TTL Version of NMI latch](media/NMI_TTL_Experiment.png)
 
 
 ## Implementing EI / DI logic 
 
 The logic for the EI and DI turned out to be surprisingly easy, pulsing the CLK (clock) & CLR (Reset) pins of the 74LS74 to set and clear a latch that has the "Q" output AND'd to the INT latch results in masking or enabling the INT signal to propagate through.
 
-![INT with EI and DI Logic](Latched_INT.png)
+![INT with EI and DI Logic](media/Latched_INT.png)
 
 ## Step 2 - Checking the last state
 
