@@ -1,6 +1,6 @@
 # Instructions
 
-Draft As of 2026-11-23
+Draft As of 2026-12-11
 
 ## Miscelaneous Instructions
 
@@ -15,8 +15,10 @@ The format of the instruction is:
 *NOP*
 
 ```
-FEDCBA9876543210
-0000000000000000
+0x0000
+
+FEDCBA98-76543210
+00000000-00000000
 ```
 
 ### INT
@@ -30,8 +32,10 @@ The INT instruction takes 1 argument (but it is ignored at this stage).
 *INT x*
 
 ```
-FEDCBA9876543210
-0000000100000xxx
+0x0100 - 0x0107
+
+FEDCBA98-76543210
+00000001-00000xxx
 ```
 
 ### EI
@@ -45,8 +49,10 @@ The format of the instruction is:
 *EI*
 
 ```
-FEDCBA9876543210
-0000001000000000
+0x0200
+
+FEDCBA98-76543210
+00000010-00000000
 ```
 
 ### DI
@@ -60,8 +66,10 @@ The format of the instruction is:
 *DI*
 
 ```
-FEDCBA9876543210
-0000001100000000
+0x0300
+
+FEDCBA98-76543210
+00000011-00000000
 ```
 
 ### IN
@@ -75,8 +83,10 @@ The IN instruction takes two arguments.
 *IN Port,Rd*
 
 ```
-FEDCBA9876543210
-00010dddPPPPPPPP
+0x1000 - 0x17FF
+
+FEDCBA98-76543210
+00010ddd-PPPPPPPP
 
 P = Port
 d = Rd
@@ -94,8 +104,10 @@ The format of the instruction is:
 *OUT Rs, Port*
 
 ```
-FEDCBA9876543210
-00011sssPPPPPPPP
+0x1800 - 0x1FFF
+
+FEDCBA98-76543210
+00011sss-PPPPPPPP
 
 P = Port
 s = Rs
@@ -114,8 +126,10 @@ The format of the instruction is:
 *PUSH Rs*
 
 ```
-FEDCBA9876543210
-001000000sss0000
+0x2000 - 0x2070
+
+FEDCBA98-76543210
+00100000-0sss0000
 
 s = Rs
 ```
@@ -131,8 +145,10 @@ The format of the instruction is:
 *POP Rd*
 
 ```
-FEDCBA9876543210
-0010000100000ddd
+0x2100 - 0x2107
+
+FEDCBA98-76543210
+00100001-00000ddd
 
 d = Rd
 ```
