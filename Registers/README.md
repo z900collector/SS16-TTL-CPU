@@ -9,18 +9,21 @@ The design will have eight (8) registers, identified as R0 to R7, all are 16 bit
 Registers R0-R3 will include the ability to perform some simple ALU functions separate to the main ALU:
 
 * INC / DEC
-* BSET / BCLR / BTST
 * Shifts / Rotates
 * Zero / Invert / Bitwise OR / AND / XOR operations
 
-Registers R4-R7 are basically latches that are connected to both the [DBUS](DBUS.md) and [RBUS](RBUS.md). These registers can also hold the current value/result of the following:
+Possible additional functionality:
+
+* BSET / BCLR / BTST
+
+Registers R4-R7 are basically latches that are connected to both the [DBUS](DBUS.md) and [RBUS](RBUS.md). These registers may also have access to other functinal units and could be used to hold the current value/result of the following:
 
 - Primary ALU output result.
 - Program Counter Latches.
-- Stack Counter Latches.
+- Stack Counter Latches (TBA).
 - Future expansion (maybe I/O instructions).
 
-Having eight registers means having 3 bits for a source and 3 bits for a destination register in the ISA format. Provision has been made to go to 4 bits allowing 16 registers in a more advanced design.
+Having eight registers means having 3 bits for a source and 3 bits for a destination register in the [ISA](/ISA) format. Provision has been made to go to 4 bits allowing 16 registers in a more advanced design.
 
 All registers are connected to both the [DBUS](DBUS.md) and [RBUS](RBUS.md).
 
@@ -40,7 +43,11 @@ Note: You cannot read back the value of the "B" Latch.
 
 **Note: If "Rd" is specified as R4 to R7 then no operation is performed as these Registers do not have a "B" Latch.**
 
-Partial Circuit Simulation of R0 register using Logisim (Additional components required still).
+## Circuit Simulations
+
+I have used Logisim Evolution to do various circuit simulations of the registers and test harnesses containing multiple registers so validate the design, so far the only issue highlighted is the number of chips needed to implement the ALU and Shift/Rotate logic if I go with four registers containing this functionality.
+
+Below is a basic circuit show dual buss interfaces, dual latches and some of the functionality. In a later design I have used sub-circuits to reduce the diagram down to more reusable components.
 
 ![S16-TTL-CPU](media/Register_R0.png?raw=true)
 
@@ -62,7 +69,7 @@ The instruction [LDPC](/ISA/isa.md#LDPC) reads th Program Counter value and latc
 
 #### Register R7
 
-The result of operations using the primary ALU are stored in the R7 register. These operations are ADD, SUB, DIV and MUL, I can dedicate a register as the ALU results register (at this stage it's R0) and use the DBUS and RBUS as inputs to the Arithmetic ALU like other designs.
+The result of operations using the primary ALU are stored in the R7 register via a dedicated Results Bus. These operations are ADD, SUB, DIV and MUL, I can dedicate a register as the ALU results register (at this stage it's R0) and use the [DBUS](DBUS.md) and [RBUS](RBUS.md) as inputs to the Arithmetic ALU like other designs.
 
 The ALU design and operation is documented elsewhere and is still in design stage but it should support the ADD, SUB, DIV and MUL instructions and a range of Bitwise logic.
 
@@ -83,14 +90,18 @@ There maybe timing issues to still debug but once I build the register modules, 
 Using Logsim has shown the timing is working as expected.
 
 
-#### ALU Flags
+### ALU Flags
 
 The flags from local ALU operations need to be propergated to a global flags register which is where the Instruction Registers would look if needed. Flags are latched at the Instruction Decode stage on many operations.
 
 
-## Reference Drawing - Register 0
+# Reference Drawings
 
-The register design has been evolving over time with changes from Buffers to Latches and control signal naming bebeing standardised. The diagram below has been updated as of November 25 2026 to reflect the changes.
+## Register 0
+
+The register design has been evolving over time with changes from Buffers to Latches and control signal naming being standardised. As the design is 16-Bits wide, two 8-Bit buffers are drawn together, this gives me an idea of chip counts without needing to draw an actual circuit in KiCad just yet.
+
+The diagram below has been updated as of **2026-11-25** to reflect the current design.
 
 ![S16-TTL-CPU](media/Register-0.png?raw=true)
 
