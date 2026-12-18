@@ -30,16 +30,22 @@ Where:
  "-" Not defined (zero)
 
 ## Instruction Mapping
-![/ISA](2026-11-24-ISA-151606.png?raw=true)
+
+The table below is the current mapping of instructions as of 26 November 2026:
+
+![Instruction Mapping Table](media/2026-11-24-ISA-151606.png?raw=true)
 
 Note: If there are 16 registers then the format for Rs & Rd is SSSS DDDD
 
+The full list of instructions so far required is documented in a spreadsheet that you can find here. The spreadsheet is a living document that gets updated frequently:
+
 [Current ISA spreadsheet](/ISA/ISA-2026-11-23.xls) 
 
+## Instruction Format Breakdown
 
 ### Type Bits 
 
-The "type Bits" denoted throughout this project as "T" bits are designated as follows:
+The "Type Bits" denoted throughout this project represent the top two bits of the Instruction word and are reffered to as "T" bits. They allow grouping instructions that are common or need the same metadata and are designated as follows:
 ```
 00------ I/O, Interrupt and Misc Instructions.
 01------ Register Moves involving memory/Immediate values and ALU.
@@ -47,18 +53,6 @@ The "type Bits" denoted throughout this project as "T" bits are designated as fo
 11------ Jump/Call Instructions + (HALT -> all F's).
 ```
 
-
-## Registers
-
-The current design has 8 [registers](/Registers/README.md) called R0 to R7.
-
-Having 8 registers allows for a 3-bit addressing scheme within an instruction. When specifiying both Source and Destination registers that are 3 bits each, only 6 bits are needed within the lower byte of the instruction.
-This leaves 2 bits for future use, such as expanding to 16 registers.
-
-- R0-R3 are specialized registers with extended ALU capability (INC/DEC/SHL/ROL etc).
-- R7 is slated as the results register for ALU maths operations.
-- R6 can be loaded with the Program Counter (PC) value using the LDPC instruction.
-- R5 can be loaded with the Stack Point (SP) value using the LDSP instruction (this is still being decided).
 
 ## Instruction mnemonic bit encoding
 
@@ -199,6 +193,20 @@ Branches only have an 8 bit displacement while jumps provide a 16 bit address to
 
 	HALT              ; Turn off system clock (Basically stop with PC set to location of HALT
 ```
+
+## Registers
+
+The current design has 8 [registers](/Registers/README.md) called R0 to R7.
+
+Having 8 registers allows for a 3-bit addressing scheme within an instruction. When specifiying both Source and Destination registers that are 3 bits each, only 6 bits are needed within the lower byte of the instruction.
+This leaves 2 bits for future use, such as expanding to 16 registers.
+
+It should be noted that the [IN](/ISA/isa.md#IN) & [OUT](/ISA/isa.md#OUT) instructions use bits 8-10 of the instruction word for the register and the lower 8 bits are the I/O Port.
+
+- R0-R3 are specialized registers with extended ALU capability (INC/DEC/SHL/ROL etc).
+- R7 is slated as the results register for ALU maths operations.
+- R6 can be loaded with the Program Counter (PC) value using the LDPC instruction.
+- R5 was initially defined to hold the Stack Point (SP) value using the LDSP instruction however as the SP Module is a closed functional unit there is little point in returning the SP value.
 
 ## Instruction Mapping Table
 
