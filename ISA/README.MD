@@ -210,7 +210,7 @@ It should be noted that the [IN](/ISA/isa.md#IN) & [OUT](/ISA/isa.md#OUT) instru
 
 ## Instruction Mapping Table
 
-![/ISA Table](2026-11-24-ISA-Table-151753.png?raw=true)
+![ISA Table](media/2026-11-24-ISA-Table-151753.png?raw=true)
 
-**Updated 2026-11-24**
+**Updated 2026-12-18**
 
