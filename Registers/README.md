@@ -47,7 +47,7 @@ Note: You cannot read back the value of the "B" Latch.
 
 I have used Logisim Evolution to do various circuit simulations of the registers and test harnesses containing multiple registers so validate the design, so far the only issue highlighted is the number of chips needed to implement the ALU and Shift/Rotate logic if I go with four registers containing this functionality.
 
-Below is a basic circuit show dual bus interfaces, dual latches and some of the functionality. In a later design I have used sub-circuits to reduce the diagram down to a reusable components format.
+Below is a basic circuit show dual bus interfaces, dual latches and some of the functionality. In a later design I have used sub-circuits to reduce the diagram down to a reusable components format. This diagram doe snot show Latch "A" as a counter that can be incremented and decremented directly.
 
 ![S16-TTL-CPU](media/Register_R0.png?raw=true)
 
